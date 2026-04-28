@@ -5,6 +5,7 @@ import PatientHome from './pages/patient/Home';
 import PatientAppointments from './pages/patient/Appointments';
 import AdminSchedule from './pages/admin/Schedule';
 import AdminAppointments from './pages/admin/Appointments';
+import AdminTodayQueue from './pages/admin/TodayQueue';
 
 const { Header, Content, Sider } = Layout;
 
@@ -67,6 +68,9 @@ function AdminLayout() {
           <Menu.Item key="/admin/appointments">
             <Link to="/admin/appointments">预约列表</Link>
           </Menu.Item>
+          <Menu.Item key="/admin/today-queue">
+            <Link to="/admin/today-queue">今日叫号</Link>
+          </Menu.Item>
           <Menu.Item key="/" style={{ marginLeft: 'auto' }}>
             <Link to="/">患者端入口</Link>
           </Menu.Item>
@@ -77,6 +81,7 @@ function AdminLayout() {
           <Routes>
             <Route path="/" element={<AdminSchedule />} />
             <Route path="/appointments" element={<AdminAppointments />} />
+            <Route path="/today-queue" element={<AdminTodayQueue />} />
           </Routes>
         </Content>
       </Layout>

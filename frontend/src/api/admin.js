@@ -25,8 +25,21 @@ export const adminApi = {
     return fetchWithError(`${API_BASE}/appointments?date=${date}`);
   },
 
+  async getTodayQueue() {
+    return fetchWithError(`${API_BASE}/today-queue`);
+  },
+
   async completeAppointment(id) {
     const response = await fetch(`${API_BASE}/appointments/${id}/complete`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' }
+    });
+    const data = await response.json();
+    return data;
+  },
+
+  async callNumber(id) {
+    const response = await fetch(`${API_BASE}/appointments/${id}/call`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' }
     });

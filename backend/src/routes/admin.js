@@ -36,6 +36,27 @@ router.post('/appointments/:id/complete', (req, res) => {
   }
 });
 
+router.post('/appointments/:id/call', (req, res) => {
+  try {
+    const { id } = req.params;
+    const result = AppointmentModel.callNumber(id);
+    res.json(result);
+  } catch (error) {
+    console.error('叫号失败:', error);
+    res.status(500).json({ success: false, message: '叫号失败' });
+  }
+});
+
+router.get('/today-queue', (req, res) => {
+  try {
+    const queue = AppointmentModel.getTodayQueue();
+    res.json({ success: true, data: queue });
+  } catch (error) {
+    console.error('获取今日队列失败:', error);
+    res.status(500).json({ success: false, message: '获取今日队列失败' });
+  }
+});
+
 router.get('/schedules', (req, res) => {
   try {
     const { date } = req.query;

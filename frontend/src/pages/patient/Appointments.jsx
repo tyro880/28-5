@@ -15,10 +15,29 @@ import { patientApi } from '../../api/patient';
 
 const { Title, Text } = Typography;
 
-function getStatusTag(status) {
+function getStatusTag(status, record) {
   switch (status) {
     case 'pending':
+      const queuePosition = record.queue_position;
+      if (queuePosition !== undefined && queuePosition !== null) {
+        if (queuePosition === 0) {
+          return (
+            <Space>
+              <Tag color="orange">待就诊</Tag>
+              <Tag color="blue">下一位</Tag>
+            </Space>
+          );
+        }
+        return (
+          <Space>
+            <Tag color="orange">待就诊</Tag>
+            <Tag color="cyan">前面还有 {queuePosition} 人</Tag>
+          </Space>
+        );
+      }
       return <Tag color="orange">待就诊</Tag>;
+    case 'in_progress':
+      return <Tag color="blue" style={{ fontWeight: 'bold' }}>正在就诊</Tag>;
     case 'completed':
       return <Tag color="green">已完成</Tag>;
     case 'cancelled':
@@ -102,7 +121,7 @@ function Appointments() {
       title: '状态',
       dataIndex: 'status',
       key: 'status',
-      render: (status) => getStatusTag(status),
+      render: (status, record) => getStatusTag(status, record),
     },
     {
       title: '操作',
