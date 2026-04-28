@@ -12,17 +12,25 @@ let db = null;
 async function initDatabase() {
   const SQL = await initSqlJs();
   
+  console.log(`数据库路径: ${DB_PATH}`);
   const dbExists = fs.existsSync(DB_PATH);
   
   if (dbExists) {
+    console.log('发现已存在的数据库文件，正在加载...');
     const fileBuffer = fs.readFileSync(DB_PATH);
     db = new SQL.Database(fileBuffer);
-    console.log('数据库已加载');
+    console.log('数据库加载成功！');
+    
+    const tables = db.exec("SELECT name FROM sqlite_master WHERE type='table'");
+    if (tables.length > 0) {
+      console.log('已加载的表:', tables[0].values.map(v => v[0]).join(', '));
+    }
+    
     return db;
   }
   
+  console.log('未找到数据库文件，创建新数据库...');
   db = new SQL.Database();
-  console.log('创建新数据库...');
   
   createTables(db);
   insertMockData(db);
@@ -146,10 +154,16 @@ function insertMockData(db) {
   console.log('Mock 数据插入完成');
 }
 
-function saveDatabase(db) {
-  const data = db.export();
+function saveDatabase(dbInstance = null) {
+  const dbToSave = dbInstance || getDb();
+  if (!dbToSave) {
+    console.warn('数据库未初始化，无法保存');
+    return;
+  }
+  const data = dbToSave.export();
   const buffer = Buffer.from(data);
   fs.writeFileSync(DB_PATH, buffer);
+  console.log(`数据库已保存到: ${DB_PATH}`);
 }
 
 function getDb() {
