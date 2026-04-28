@@ -96,7 +96,7 @@ function Home() {
       );
       
       if (result.success) {
-        message.success('预约成功！');
+        message.success('预约成功！', 3);
         setIsModalOpen(false);
         form.resetFields();
         loadDoctorSchedules(selectedDoctor);
