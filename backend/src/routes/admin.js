@@ -80,8 +80,8 @@ router.post('/schedules', (req, res) => {
 router.delete('/schedules/:id', (req, res) => {
   try {
     const { id } = req.params;
-    ScheduleModel.delete(id);
-    res.json({ success: true });
+    const result = ScheduleModel.delete(id);
+    res.json(result);
   } catch (error) {
     console.error('删除排班失败:', error);
     res.status(500).json({ success: false, message: '删除排班失败' });

@@ -47,6 +47,19 @@ export const ScheduleModel = {
   },
 
   delete(id) {
+    const appointments = runQuery(`
+      SELECT COUNT(*) as count FROM appointments 
+      WHERE schedule_id = ? AND status = 'pending'
+    `, [id]);
+    
+    if (appointments.length > 0 && appointments[0].count > 0) {
+      return { 
+        success: false, 
+        message: `该排班上有 ${appointments[0].count} 个待就诊的预约，无法删除` 
+      };
+    }
+    
     execute('DELETE FROM schedules WHERE id = ?', [id]);
+    return { success: true };
   }
 };
