@@ -1,0 +1,16 @@
+{
+  "name": "hospital-appointment-backend",
+  "version": "1.0.0",
+  "description": "医院预约挂号系统后端",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node src/index.js",
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.3",
+    "sql.js": "^1.10.3"
+  }
+}
